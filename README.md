@@ -139,6 +139,12 @@ Invoke-RestMethod -Method Post -Uri http://localhost:3000/simulations -ContentTy
 - Detalles de la caché: una sola petición por snapshot, guardado en memoria 24 h, petición compartida entre llamadas simultáneas y 60 s de enfriamiento tras un fallo. El proveedor limita las peticiones (una actualización diaria; bloqueo temporal si se abusa).
 - Las banderas se cargan desde el CDN `flagcdn.com` (no se guardan en el repositorio). Sin red o con el CDN caído la aplicación funciona y muestra solo el código del país. El CDN ve la IP del navegador.
 
+## Cómo se hizo
+
+Es una prueba técnica desarrollada con Claude Code. Yo definí el flujo de trabajo y aprobé cada especificación y cada plan antes de programar; los agentes planificaron, implementaron y revisaron el código.
+
+El proceso, con las decisiones y las correcciones de rumbo, está en el [diario del proyecto](ai-workspace/journal.md).
+
 ## Flujo de trabajo (SDD)
 Las funcionalidades se desarrollan con specs: especificación, plan, tareas, implementación y revisión.
 - Principios del proyecto: [docs/constitution.md](docs/constitution.md).
