@@ -37,6 +37,18 @@ function CountryOptions() {
   );
 }
 
+function PlanOptions() {
+  return (
+    <>
+      {PLANS.map((plan) => (
+        <option key={plan} value={plan}>
+          {planLabel(plan)}
+        </option>
+      ))}
+    </>
+  );
+}
+
 type TextChange = (key: keyof NewCustomerValues) => (event: { target: { value: string } }) => void;
 
 export function CustomerFields({ values, errors, onChange }: CustomerFieldsProps) {
@@ -62,11 +74,7 @@ export function CustomerFields({ values, errors, onChange }: CustomerFieldsProps
           {(c) => (
             <SelectShell>
               <select {...c} name="plan" autoComplete="off" className="input" value={values.plan} onChange={text('plan')}>
-                {PLANS.map((plan) => (
-                  <option key={plan} value={plan}>
-                    {planLabel(plan)}
-                  </option>
-                ))}
+                <PlanOptions />
               </select>
             </SelectShell>
           )}
